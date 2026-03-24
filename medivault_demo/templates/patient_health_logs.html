@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+<head>
+    <title>Your Health Logs</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f5f7ff;
+            margin: 0;
+            padding: 40px;
+        }
+
+        /* Gradient Title */
+        h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #4f46e5, #9333ea);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Add Log Button */
+        .primary-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(90deg, #6a5af9, #9333ea);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .primary-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* Section Card */
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(100, 100, 255, 0.12);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #e8e9ff;
+            color: #4f46e5;
+            padding: 12px;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover {
+            background: #f4f4ff;
+        }
+
+        /* Action links */
+        .action {
+            color: #6a5af9;
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 12px;
+        }
+
+        .action:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Your Health Logs</h2>
+
+<a href="/patient/add_health_log" class="primary-btn">➕ Add Health Log</a>
+
+<div class="section">
+<table>
+    <tr>
+        <th>Date</th>
+        <th>BP</th>
+        <th>Sugar</th>
+        <th>Heart Rate</th>
+        <th>Weight</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for log in logs %}
+    <tr class="log">
+        <td>{{ log.date_logged }}</td>
+        <td>{{ log.blood_pressure }}</td>
+        <td>{{ log.sugar_level }}</td>
+        <td>{{ log.heart_rate }}</td>
+        <td>{{ log.weight }}</td>
+
+        <td>
+            <a href="/patient/edit_health_log/{{ log.log_id }}" class="action">Edit</a>
+            <a href="/patient/delete_health_log/{{ log.log_id }}" class="action">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+</body>
+</html>

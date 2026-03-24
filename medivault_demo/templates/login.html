@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+    <title>MediVault - Login</title>
+
+    <style>
+        /* PAGE BACKGROUND */
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f5f7ff;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* GRADIENT LOGO */
+        .logo {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #4f46e5, #9333ea);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        /* LOGIN CARD */
+        .card {
+            background: #ffffff;
+            width: 350px;
+            padding: 32px;
+            border-radius: 18px;
+            box-shadow: 0px 4px 12px rgba(120, 120, 255, 0.12);
+            text-align: left;
+        }
+
+        .card h2 {
+            margin: 0 0 20px 0;
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4f46e5, #9333ea);
+            -webkit-background-clip: text;
+            color: transparent;
+            text-align: center;
+        }
+
+        /* LABELS */
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6b6f82;
+            margin-bottom: 6px;
+        }
+
+        /* INPUTS */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            border: 1px solid #d4d7e5;
+            background: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: .2s ease-in-out;
+        }
+
+        input:focus {
+            border-color: #7c3aed;
+            box-shadow: 0px 0px 6px rgba(110, 40, 255, 0.25);
+        }
+
+        /* LOGIN BUTTON */
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(90deg, #6b4eff, #8b5cf6);
+            transition: .2s ease-in-out;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 6px 14px rgba(130, 80, 255, 0.25);
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="logo">MediVault</div>
+
+    <div class="card">
+        <h2>Login</h2>
+
+        <form method="POST">
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+            <p>Don't have an account? <a href="/signup">Sign Up</a></p>
+
+            <button class="login-btn" type="submit">Login</button>
+        </form>
+    </div>
+
+</body>
+</html>

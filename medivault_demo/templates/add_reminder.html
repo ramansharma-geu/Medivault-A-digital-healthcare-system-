@@ -1,0 +1,117 @@
+<!doctype html>
+<html>
+<head>
+    <title>Add Reminder</title>
+    <style>
+        body {
+            font-family:'Segoe UI', Tahoma, sans-serif;
+            background:#eef2ff;
+            margin:0;
+            padding:40px 0;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+        }
+
+        /* FIXED LOGO MATCHING LOGIN/SIGNUP */
+        .logo {
+            font-size:40px;
+            font-weight:800;
+            background: linear-gradient(90deg, #4f46e5, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color:transparent;
+            margin-bottom:25px;
+        }
+
+        .card {
+            width:420px;
+            background:#f8faff;
+            padding:35px;
+            border-radius:20px;
+            box-shadow: 6px 6px 16px #cfd5f0,
+                        -6px -6px 16px #ffffff;
+        }
+
+        h2 {
+            text-align:center;
+            color:#4a4add;
+            margin-bottom:25px;
+        }
+
+        label {
+            font-weight:600;
+            font-size:14px;
+            color:#3b3f66;
+            margin-bottom:6px;
+            display:block;
+        }
+
+        input {
+            width:100%;
+            padding:12px;
+            border-radius:12px;
+            border:1px solid #d8d8e8;
+            background:#ffffff;
+            margin-bottom:18px;
+            font-size:14px;
+        }
+
+        input:focus {
+            outline:none;
+            border-color:#7758d1;
+            box-shadow:0 0 6px rgba(119,88,209,0.3);
+        }
+
+        button {
+            width:100%;
+            padding:12px;
+            background:#7758d1;
+            border:none;
+            border-radius:12px;
+            color:white;
+            font-weight:600;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.2s;
+        }
+
+        button:hover {
+            background:#6a4fc3;
+        }
+
+        a {
+            display:block;
+            margin-top:15px;
+            text-align:center;
+            color:#4a4add;
+            font-weight:600;
+            text-decoration:none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="logo">MediVault</div>
+
+<div class="card">
+    <h2>Add Reminder</h2>
+
+    <form method="POST">
+        <label>Select Start Date</label>
+        <input type="date" name="date" required>
+
+        <label>Select Time</label>
+        <input type="time" name="time" required>
+
+        <label>Duration in Days</label>
+        <input type="number" name="duration" min="1" max="365" required placeholder="Example: 30">
+
+        <button type="submit" class="btn btn-purple">Add Reminder</button>
+    </form>
+
+    <a href="{{ url_for('doctor_dashboard') }}">Back</a>
+</div>
+
+</body>
+</html>

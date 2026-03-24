@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+    <title>Create Appointment</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: #f5f7ff;
+            margin: 0;
+            padding: 40px;
+        }
+
+        /* Center container */
+        .card {
+            width: 430px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0px 4px 10px rgba(120, 120, 255, 0.08);
+        }
+
+        /* Title */
+        h2 {
+            margin-top: 0;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4f46e5, #9333ea);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        label {
+            font-weight: 600;
+            color: #4f4f6b;
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        /* Inputs */
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #d4d7e5;
+            outline: none;
+            font-size: 14px;
+            background: #ffffff;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 90px;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, #6b4eff, #8b5cf6);
+            color: white;
+            transition: 0.2s ease-in-out;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 5px 12px rgba(140, 90, 255, 0.25);
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <h2>Book Appointment</h2>
+    <p style="text-align:center; color:#555; margin-top:-10px;">
+        for <strong>{{ patient.name }}</strong>
+    </p>
+
+    <form method="POST">
+
+        <label>Date & Time</label>
+        <input type="datetime-local" name="datetime" required>
+
+        <label>Reason</label>
+        <textarea name="reason" required></textarea>
+
+        <button type="submit" class="submit-btn">Create Appointment</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

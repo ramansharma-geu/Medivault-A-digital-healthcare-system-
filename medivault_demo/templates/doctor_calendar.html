@@ -1,0 +1,150 @@
+<!doctype html>
+<html>
+<head>
+    <title>Medication Calendar</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: #f5f7ff;
+            margin: 0;
+            padding: 40px;
+        }
+
+        /* Main card */
+        .card {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0px 4px 10px rgba(120, 120, 255, 0.08);
+        }
+
+        /* Page Title */
+        h2 {
+            margin-top: 0;
+            text-align: center;
+            font-size: 30px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4f46e5, #9333ea);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Patient name (doctor view only) */
+        .subheader {
+            text-align: center;
+            margin-top: -10px;
+            font-size: 17px;
+            color: #4f4f6b;
+            font-weight: 600;
+        }
+
+        /* Calendar table */
+        table.calendar {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th {
+            padding: 12px;
+            background: #eef1ff;
+            font-weight: 700;
+            color: #4f46e5;
+            border-radius: 10px;
+        }
+
+        td {
+            height: 80px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: #4a4a66;
+            border-radius: 14px;
+            margin: 6px;
+            transition: 0.2s;
+            background: #ffffff;
+            border: 1px solid #e6e8f5;
+        }
+
+        td:hover {
+            transform: translateY(-3px);
+            box-shadow: 0px 4px 10px rgba(140, 90, 255, 0.15);
+        }
+
+        /* Status Colors */
+        .taken {
+            background: #4ade80 !important;
+            color: white !important;
+            border: none !important;
+        }
+
+        .missed {
+            background: #ef4444 !important;
+            color: white !important;
+            border: none !important;
+        }
+
+        .future {
+            background: #60a5fa !important;
+            color: white !important;
+            border: none !important;
+        }
+
+        .empty {
+            background: transparent !important;
+            border: none !important;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <h2>{{ month }} {{ year }}</h2>
+
+    {% if patient %}
+    <div class="subheader">
+        Patient: {{ patient.name }}
+    </div>
+    {% endif %}
+
+    <table class="calendar">
+        <tr>
+            <th>Mon</th>
+            <th>Tue</th>
+            <th>Wed</th>
+            <th>Thu</th>
+            <th>Fri</th>
+            <th>Sat</th>
+            <th>Sun</th>
+        </tr>
+
+        {% for week in calendar_matrix %}
+        <tr>
+            {% for day in week %}
+                {% if day == 0 %}
+                    <td class="empty"></td>
+                {% else %}
+
+                    {% set ds = year|string + "-" + ("%02d"|format(month_number)) + "-" + ("%02d"|format(day)) %}
+
+                    {% if ds in status_map %}
+                        <td class="{{ status_map[ds] }}">{{ day }}</td>
+                    {% else %}
+                        <td>{{ day }}</td>
+                    {% endif %}
+
+                {% endif %}
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

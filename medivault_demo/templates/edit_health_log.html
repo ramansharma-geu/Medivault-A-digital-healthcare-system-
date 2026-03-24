@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+    <title>Edit Health Log</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: #f5f7ff;
+            margin: 0;
+            padding: 40px;
+        }
+
+        /* Center card */
+        .card {
+            width: 430px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0px 4px 10px rgba(120, 120, 255, 0.08);
+        }
+
+        /* Title */
+        h2 {
+            margin-top: 0;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4f46e5, #9333ea);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Inputs */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #d4d7e5;
+            background: #ffffff;
+            outline: none;
+            font-size: 14px;
+        }
+
+        /* Update button */
+        .submit-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, #6b4eff, #8b5cf6);
+            color: white;
+            transition: .2s ease-in-out;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 5px 12px rgba(140, 90, 255, 0.25);
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <h2>Edit Health Log</h2>
+
+    <form method="POST">
+
+        <input type="text" name="bp" value="{{ log.blood_pressure }}" placeholder="Blood Pressure" required>
+        <input type="text" name="sugar" value="{{ log.sugar_level }}" placeholder="Sugar Level" required>
+        <input type="text" name="heart_rate" value="{{ log.heart_rate }}" placeholder="Heart Rate" required>
+        <input type="text" name="weight" value="{{ log.weight }}" placeholder="Weight" required>
+
+        <button class="submit-btn">Update</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

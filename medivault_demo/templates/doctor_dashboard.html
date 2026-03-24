@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Dashboard | MediVault</title>
+
+    <style>
+        :root {
+            --bg: #e3e7f1;
+            --card-bg: #e3e7f1;
+            --shadow-dark: #b5bac7;
+            --shadow-light: #ffffff;
+            --blue: #3f51b5;
+            --purple: #7e57c2;
+            --text: #283046;
+            --muted: #6b7280;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: radial-gradient(circle at top left, #f5f7ff, #e3e7f1 40%, #d8dbea);
+            color: var(--text);
+        }
+
+        /* ---------- TOP BAR ---------- */
+        .top-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 30px 32px 0;
+        }
+
+        .brand {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--blue);
+        }
+
+        .brand span { color: var(--purple); }
+
+        .logout-btn {
+            position: absolute;
+            right: 40px;
+            top: 25px;
+            background: var(--card-bg);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #c62828;
+            border: none;
+            cursor: pointer;
+            box-shadow: 6px 6px 12px var(--shadow-dark),
+                        -6px -6px 12px var(--shadow-light);
+        }
+
+        /* ---------- GRID ---------- */
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1.3fr;
+            gap: 26px;
+            padding: 22px 50px 60px;
+        }
+
+        /* ---------- CARDS ---------- */
+        .card {
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 22px;
+            box-shadow: 10px 10px 20px var(--shadow-dark),
+                        -10px -10px 20px var(--shadow-light);
+        }
+
+        .title {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 14px;
+            border-radius: 999px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+
+        .btn-purple { background: var(--purple); }
+        .btn-blue   { background: var(--purple); }
+        .btn-red    { background: #c62828; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th {
+            background: #dfe3f1;
+            padding: 10px;
+            color: #283046;
+            text-align: left;
+            border-radius: 10px;
+        }
+
+        td {
+            padding: 8px 6px;
+            border-bottom: 1px solid #d1d3db;
+        }
+
+        .status-pending { color:#a66b00; font-weight:600; }
+        .status-approved { color:#1e8f4b; font-weight:600; }
+        .status-rejected { color:#b80000; font-weight:600; }
+
+        .log-block {
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #d0d1d8;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="brand">MEDI<span>VAULT</span></div>
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>
+
+<!-- MAIN GRID -->
+<div class="grid">
+
+    <!-- CARD 1: PATIENT LIST -->
+    <div class="card">
+        <div class="title">Your Patients</div>
+
+        {% if patients %}
+            {% for p in patients %}
+            <div class="log-block">
+                <strong>{{ p.name }}</strong><br>
+                <span class="subtitle">{{ p.email }}</span>
+
+                <div style="margin-top:8px;">
+                    <a href="/doctor/patient_health_logs/{{ p.user_id }}" class="btn btn-purple">View Logs</a>
+                    <a href="/doctor/calendar/{{ p.user_id }}" class="btn btn-purple">Calendar</a>
+                    <a href="/doctor/create_appointment/{{ p.user_id }}" class="btn btn-blue">Book Appointment</a>
+                    <a href="/doctor/add_prescription/{{ p.user_id }}" class="btn btn-purple">Add Prescription</a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No patients assigned.</p>
+        {% endif %}
+    </div>
+
+    <!-- CARD 2: ADHERENCE -->
+    <div class="card">
+        <div class="title">Weekly Adherence</div>
+
+        {% for p in patients %}
+            <div class="log-block">
+                <strong>{{ p.name }}</strong><br>
+                <span style="font-size:18px; font-weight:700; color:var(--purple);">
+                    {{ p.weekly_adherence }}%
+                </span>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- CARD 3: APPOINTMENTS -->
+    <div class="card">
+        <div class="title">Appointment Requests</div>
+
+        {% if appointments %}
+            <table>
+                <tr>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+
+                {% for a in appointments %}
+                <tr>
+                    <td>{{ a.patient.name }}</td>
+                    <td>{{ a.appointment_date.strftime("%Y-%m-%d %H:%M") }}</td>
+                    <td>
+                        {% if a.status == "Pending" %}
+                            <span class="status-pending">Pending</span>
+                        {% elif a.status == "Approved" %}
+                            <span class="status-approved">Approved</span>
+                        {% else %}
+                            <span class="status-rejected">Rejected</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if a.status == "Pending" %}
+                            <a href="/doctor/update_appointment/{{ a.appointment_id }}/approve" class="btn btn-purple">Approve</a>
+                            <a href="/doctor/update_appointment/{{ a.appointment_id }}/reject" class="btn btn-red">Reject</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No appointment requests.</p>
+        {% endif %}
+    </div>
+
+    <!-- CARD 4: PRESCRIPTIONS + DEDICATED ADD REMINDER BUTTON (PER MEDICINE) -->
+    <div class="card" style="padding:18px;">
+        <div class="title" style="margin-bottom:12px;">Prescriptions</div>
+
+        {% for p in patients %}
+            {% for pres in p.prescriptions_received %}
+            
+            <div style="
+                background:#dfe3f7;
+                padding:10px 14px;
+                border-radius:14px;
+                margin-bottom:10px;
+                box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                            inset -4px -4px 8px var(--shadow-light);
+            ">
+                <strong style="font-size:14px;">Rx #{{ pres.prescription_id }}</strong>
+                <span style="font-size:13px; color:var(--muted);"> — {{ p.name }}</span>
+
+                <div style="margin-top:6px;">
+                    {% for pm in pres.medicines %}
+                        <div style="
+                            display:inline-block;
+                            padding:4px 8px;
+                            margin:3px 4px 0 0;
+                            background:white;
+                            border-radius:10px;
+                            font-size:12px;
+                            box-shadow: 2px 2px 5px var(--shadow-dark),
+                                        -2px -2px 5px var(--shadow-light);
+                        ">
+                            {{ pm.medicine.name }}
+                        </div>
+
+                        <!-- DEDICATED ADD REMINDER BUTTON -->
+                        <a href="/doctor/add_reminder/{{ p.user_id }}/{{ pm.medicine_id }}" 
+                           class="btn btn-purple" 
+                           style="padding:4px 10px; font-size:12px; margin-left:4px;">
+                           Add Reminder
+                        </a>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            {% endfor %}
+        {% endfor %}
+
+    </div>
+
+    <!-- CARD 5: HEALTH LOGS -->
+    <div class="card">
+        <div class="title">Recent Health Logs</div>
+
+        {% for p in patients %}
+            {% set logs = p.health_logs[-3:] if p.health_logs else [] %}
+
+            <div class="log-block">
+                <strong>{{ p.name }}</strong>
+
+                {% for lg in logs %}
+                <div class="subtitle" style="font-size:14px;">
+                    BP: {{ lg.blood_pressure }},
+                    Sugar: {{ lg.sugar_level }},
+                    HR: {{ lg.heart_rate }},
+                    Weight: {{ lg.weight }} ({{ lg.date_logged }})
+                </div>
+                {% endfor %}
+
+                <a href="/doctor/patient_health_logs/{{ p.user_id }}" class="btn btn-purple">
+                    View All Logs
+                </a>
+            </div>
+
+        {% endfor %}
+    </div>
+
+    <!-- CARD 6: REMINDER PREVIEW (SUMMARY ONLY) -->
+    <div class="card">
+        <div class="title">Reminders Overview</div>
+        <div class="subtitle">Quick summary of active reminders.</div>
+
+        {% for p in patients %}
+        <div class="log-block">
+            <strong>{{ p.name }}</strong>
+
+            {% for pres in p.prescriptions_received %}
+                {% for pm in pres.medicines %}
+                    
+                    {% set reminder_list = [] %}
+                    {% for rem in pm.medicine.reminders %}
+                        {% if rem.patient_id == p.user_id %}
+                            {% set _ = reminder_list.append(rem) %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if reminder_list|length > 0 %}
+                        {% set first = reminder_list[0] %}
+                        {% set start_date = first.reminder_datetime.date() %}
+                        {% set time = first.reminder_datetime.strftime("%I:%M %p") %}
+                        {% set duration = pres.duration_days or 1 %}
+                        {% set end_date = (first.reminder_datetime + timedelta(days=duration-1)).date() %}
+
+                        <div class="subtitle" style="font-size:14px; margin-top:6px;">
+                            <strong>{{ pm.medicine.name }}</strong> —
+                            {{ time }} —
+                            {{ start_date }} → {{ end_date }}
+                            ({{ duration }} days)
+                        </div>
+                    {% endif %}
+
+                {% endfor %}
+            {% endfor %}
+
+        </div>
+        {% endfor %}
+    </div>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Dashboard | MediVault</title>
+
+    <style>
+        :root {
+            --bg: #e3e7f1;
+            --card-bg: #e3e7f1;
+            --shadow-dark: #b5bac7;
+            --shadow-light: #ffffff;
+            --blue: #3f51b5;
+            --purple: #7e57c2;
+            --text: #283046;
+            --muted: #6b7280;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: radial-gradient(circle at top left, #f5f7ff, #e3e7f1 40%, #d8dbea);
+            color: var(--text);
+        }
+
+        /* ---------- TOP BAR ---------- */
+        .top-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 30px 32px 0;
+        }
+
+        .brand {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--blue);
+        }
+
+        .brand span { color: var(--purple); }
+
+        .logout-btn {
+            position: absolute;
+            right: 40px;
+            top: 25px;
+            background: var(--card-bg);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #c62828;
+            border: none;
+            cursor: pointer;
+            box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+        }
+
+        /* ---------- GRID ---------- */
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1.3fr;
+            gap: 26px;
+            padding: 22px 50px 60px;
+        }
+
+        /* ---------- CARDS ---------- */
+        .card {
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 22px;
+            box-shadow: 10px 10px 20px var(--shadow-dark),
+                        -10px -10px 20px var(--shadow-light);
+        }
+
+        .title {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 14px;
+            border-radius: 999px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .btn-blue { background:#7e57c2; }
+        .btn-purple { background: var(--purple); }
+        .btn-green { background: #7e57c2; }
+        .btn-red { background: #c62828; }
+
+        ul { padding-left: 18px; }
+        li { margin-bottom: 6px; }
+
+        /* Circular Progress */
+        .progress-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: conic-gradient(var(--purple) calc(var(--value) * 1%), #d1d1d1 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 700;
+            margin-right: 20px;
+        }
+
+        .reminder-item {
+            margin-bottom: 12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="brand">MEDI<span>VAULT</span></div>
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>
+
+<!-- MAIN GRID -->
+<div class="grid">
+
+    <!-- ============== LEFT COLUMN ============== -->
+
+    <!-- Doctor Card -->
+    <div class="card">
+        <div class="title">Your Doctor</div>
+        {% if doctor %}
+            <p><strong>Name:</strong> {{ doctor.name }}</p>
+            <p><strong>Email:</strong> {{ doctor.email }}</p>
+
+            <a class="btn btn-green" href="/patient/book_appointment"> Book Appointment</a>
+            <a class="btn btn-purple" href="/patient/choose_doctor">Change Doctor</a>
+        {% else %}
+            <p>You have not selected a doctor yet.</p>
+            <a class="btn btn-blue" href="/patient/choose_doctor">Choose Doctor</a>
+        {% endif %}
+    </div>
+
+    <!-- Weekly Adherence -->
+    <div class="card">
+        <div class="title">Weekly Adherence</div>
+        <div style="display:flex; align-items:center;">
+            <div class="progress-circle" style="--value: {{ weekly_adherence }};">
+                {{ weekly_adherence }}%
+            </div>
+            <div class="subtitle">
+                Based on your taken/missed doses over last 7 days.<br>
+                Aim for an adherence above <strong>80%</strong>.
+            </div>
+        </div>
+    </div>
+
+    <!-- Prescribed Medicines -->
+    <div class="card">
+        <div class="title">Prescribed Medicines</div>
+        {% for p in prescriptions %}
+            <p><strong>Doctor:</strong> {{ p.doctor.name }}</p>
+            <p><strong>Notes:</strong> {{ p.notes }}</p>
+
+            <strong>Medicines:</strong>
+            <ul>
+                {% for pm in p.medicines %}
+                <li>{{ pm.medicine.name }} – {{ pm.dosage }} ({{ pm.frequency_per_day }}×)</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No prescriptions yet.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Today's Reminders -->
+    <div class="card">
+        <div class="title">Today's Reminders</div>
+
+        {% if reminders %}
+            {% for r in reminders %}
+            <div class="reminder-item">
+                <strong>{{ r.medicine.name }}</strong> – {{ r.reminder_datetime.strftime("%I:%M %p") }}  
+                <br>
+                <form style="display:inline;" action="/patient/mark_taken/{{ r.reminder_id }}" method="POST">
+                    <button class="btn btn-green">✔ Taken</button>
+                </form>
+
+                <form style="display:inline;" action="/patient/mark_missed/{{ r.reminder_id }}" method="POST">
+                    <button class="btn btn-red">✖ Missed</button>
+                </form>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No reminders scheduled for today.</p>
+        {% endif %}
+    </div>
+
+    <!-- Health Logs -->
+    <div class="card">
+        <div class="title">Health Logs</div>
+        <div class="subtitle">Track BP, sugar, heart rate & weight</div>
+
+        <a class="btn btn-blue" href="/patient/health_logs"> View Logs</a>
+        <a class="btn btn-green" href="/patient/add_health_log"> Add Log</a>
+    </div>
+
+    <!-- CALENDAR (New Card) -->
+    <div class="card">
+        <div class="title"> Calendar</div>
+        <div class="subtitle">View all medication activity (Taken, Missed, Upcoming)</div>
+
+        <a class="btn btn-purple" href="/patient/calendar">View Monthly Calendar</a>
+    </div>
+
+</div> <!-- end grid -->
+
+</body>
+</html>

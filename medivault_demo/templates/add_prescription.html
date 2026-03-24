@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+<head>
+    <title>Add Prescription</title>
+
+    <style>
+        /* ======= GLOBAL THEME ======= */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2fb;
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ======= MEDIVAULT LOGO ======= */
+        .logo {
+            font-size: 40px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #5b6ef7, #8f52f5);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* ======= FORM CARD ======= */
+        .card {
+            width: 480px;
+            background: #f5f7ff;
+            padding: 35px 40px;
+            border-radius: 18px;
+            box-shadow: 8px 8px 20px rgba(0,0,0,0.08),
+                        -8px -8px 20px rgba(255,255,255,0.8);
+        }
+
+        h2 {
+            text-align: center;
+            color: #6a5acd;
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #4b4f7a;
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border-radius: 10px;
+            border: none;
+            background: #f0f3ff;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: none;
+            height: 70px;
+        }
+
+        /* ======= PURPLE BUTTON ======= */
+        .btn {
+            margin-top: 30px;
+            width: 100%;
+            padding: 14px;
+            background: #6f4ff6;
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #5936f3;
+            transform: scale(1.03);
+        }
+
+        .back {
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .back a {
+            font-size: 14px;
+            color: #6f4ff6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="logo">MEDIVAULT</div>
+
+<div class="card">
+    <h2>Add Prescription</h2>
+
+    <form method="POST">
+
+        <label>Select Medicine:</label>
+        <select name="medicine_id" required>
+            {% for m in medicines %}
+                <option value="{{ m.medicine_id }}">{{ m.name }} (Stock: {{ m.stock_qty }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Dosage (e.g. 500mg):</label>
+        <input type="text" name="dosage" required>
+
+        <label>Frequency per day:</label>
+        <input type="number" name="frequency" min="1" max="4" required>
+
+        <label>Duration (in days):</label>
+        <input type="number" name="duration" min="1" required>
+
+        <label>Additional Notes:</label>
+        <textarea name="notes"></textarea>
+
+        <button type="submit" class="btn">Add Prescription</button>
+    </form>
+
+    <div class="back">
+        <a href="{{ url_for('doctor_dashboard') }}">← Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

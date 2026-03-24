@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+<head>
+    <title>Patient Health Logs</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: #f5f7ff;
+            margin: 0;
+            padding: 40px;
+        }
+
+        /* Center page */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Title */
+        h2 {
+            margin: 0 0 20px 0;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4f46e5, #9333ea);
+            -webkit-background-clip: text;
+            color: transparent;
+            text-align: center;
+        }
+
+        /* Card wrapper */
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0px 4px 10px rgba(120, 120, 255, 0.08);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #eef1ff;
+            color: #4f46e5;
+            font-weight: 700;
+            padding: 12px;
+            border-bottom: 2px solid #e0e2fa;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ececf5;
+            color: #4a4a66;
+            font-size: 15px;
+        }
+
+        tr:hover {
+            background: #f8f7ff;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Health Logs of {{ patient.name }}</h2>
+
+    <div class="card">
+
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Blood Pressure</th>
+                <th>Sugar Level</th>
+                <th>Heart Rate</th>
+                <th>Weight</th>
+            </tr>
+
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.date_logged.strftime('%Y-%m-%d') }}</td>
+                <td>{{ log.blood_pressure }}</td>
+                <td>{{ log.sugar_level }}</td>
+                <td>{{ log.heart_rate }}</td>
+                <td>{{ log.weight }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
